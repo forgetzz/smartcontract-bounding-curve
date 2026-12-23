@@ -1,57 +1,111 @@
-# Sample Hardhat 3 Beta Project (`mocha` and `ethers`)
+# ZSocialFi – Smart Contract Bonding Curve
 
-This project showcases a Hardhat 3 Beta project using `mocha` for tests and the `ethers` library for Ethereum interactions.
+This repository contains the smart contracts for **ZSocialFi**, a Web3 social finance platform that implements a **Bonding Curve mechanism** for token pricing and trading.
 
-To learn more about the Hardhat 3 Beta, please visit the [Getting Started guide](https://hardhat.org/docs/getting-started#getting-started-with-hardhat-3). To share your feedback, join our [Hardhat 3 Beta](https://hardhat.org/hardhat3-beta-telegram-group) Telegram group or [open an issue](https://github.com/NomicFoundation/hardhat/issues/new) in our GitHub issue tracker.
+The bonding curve mechanism enables dynamic token pricing based on supply and demand, allowing token prices to adjust algorithmically as users buy and sell tokens.
 
 ## Project Overview
 
-This example project includes:
+This project is built using Hardhat and Solidity to develop, test, and deploy the smart contracts powering ZSocialFi's bonding curve system.
 
-- A simple Hardhat configuration file.
-- Foundry-compatible Solidity unit tests.
-- TypeScript integration tests using `mocha` and ethers.js
-- Examples demonstrating how to connect to different types of networks, including locally simulating OP mainnet.
+Key components include:
 
-## Usage
+- **Bonding Curve Mechanism** – Algorithmic token pricing based on token supply.
+- **Buy & Sell Functions** – Smart contract functions for purchasing and selling tokens.
+- **Automated Pricing** – Token prices dynamically adjust according to the bonding curve formula.
+- **Smart Contract Security** – Validation and protection for transaction execution.
+- **Blockchain Integration** – Ethereum-compatible smart contract architecture.
+
+## Tech Stack
+
+- Solidity
+- Hardhat 3
+- TypeScript
+- Ethers.js
+- Mocha
+- Ethereum
+
+## Getting Started
+
+### Installation
+
+Clone the repository and install dependencies:
+
+```bash
+git clone https://github.com/forgetzz/zsocialfi-bonding-curve.git
+cd zsocialfi-bonding-curve
+npm install
+```
+
+### Compile Contracts
+
+```bash
+npx hardhat compile
+```
 
 ### Running Tests
 
-To run all the tests in the project, execute the following command:
+Run all tests:
 
-```shell
+```bash
 npx hardhat test
 ```
 
-You can also selectively run the Solidity or `mocha` tests:
+Run Solidity tests:
 
-```shell
+```bash
 npx hardhat test solidity
+```
+
+Run TypeScript integration tests:
+
+```bash
 npx hardhat test mocha
 ```
 
-### Make a deployment to Sepolia
+## Deployment
 
-This project includes an example Ignition module to deploy the contract. You can deploy this module to a locally simulated chain or to Sepolia.
+The smart contracts can be deployed to a local development network or a supported Ethereum-compatible network.
 
-To run the deployment to a local chain:
+### Local Deployment
 
-```shell
+```bash
 npx hardhat ignition deploy ignition/modules/Counter.ts
 ```
 
-To run the deployment to Sepolia, you need an account with funds to send the transaction. The provided Hardhat configuration includes a Configuration Variable called `SEPOLIA_PRIVATE_KEY`, which you can use to set the private key of the account you want to use.
+### Testnet Deployment
 
-You can set the `SEPOLIA_PRIVATE_KEY` variable using the `hardhat-keystore` plugin or by setting it as an environment variable.
+Configure your deployment account using Hardhat Keystore:
 
-To set the `SEPOLIA_PRIVATE_KEY` config variable using `hardhat-keystore`:
-
-```shell
+```bash
 npx hardhat keystore set SEPOLIA_PRIVATE_KEY
 ```
 
-After setting the variable, you can run the deployment with the Sepolia network:
+Deploy to Sepolia:
 
-```shell
+```bash
 npx hardhat ignition deploy --network sepolia ignition/modules/Counter.ts
 ```
+
+## Bonding Curve Concept
+
+ZSocialFi uses a bonding curve model to determine token prices algorithmically.
+
+The price of a token is determined by its circulating supply and the bonding curve pricing function.
+
+This mechanism provides:
+
+- Deterministic token pricing.
+- Automated buy and sell execution.
+- Supply-based price discovery.
+- On-chain transaction transparency.
+
+## Development Status
+
+This project is under active development.
+
+Contract functionality, testing coverage, and deployment configurations may evolve as the ZSocialFi ecosystem develops.
+
+## License
+
+MIT
